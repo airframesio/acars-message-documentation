@@ -2,13 +2,20 @@
 
 Discoveries, documentation, and notes relating to decoding ACARS message text.
 
-[![Contributors](https://img.shields.io/github/contributors/airframesio/acars-decoder-typescript)](https://github.com/airframesio/acars-message-documentation/graphs/contributors)
-[![Activity](https://img.shields.io/github/commit-activity/m/airframesio/acars-decoder-typescript)](https://github.com/airframesio/acars-message-documentation/pulse)
+[![Contributors](https://img.shields.io/github/contributors/airframesio/acars-message-documentation)](https://github.com/airframesio/acars-message-documentation/graphs/contributors)
+[![Activity](https://img.shields.io/github/commit-activity/m/airframesio/acars-message-documentation)](https://github.com/airframesio/acars-message-documentation/pulse)
 [![Discord](https://img.shields.io/discord/1067697487927853077?logo=discord)](https://discord.gg/airframes)
 
 ## Purpose
 
 The purpose of this repository is to document the discoveries and notes related to decoding ACARS message text payload in order to better organize and develop the ACARS Decoder libraries. All efforts here will directly benefit the [Airframes ACARS Decoder library](https://github.com/airframesio/acars-decoder-typescript).
+
+## Repository guide
+
+- [Format catalog and confidence model](docs/format-catalog.md)
+
+- [Complete research and decoder inventory](docs/decoder-inventory.md)
+- [Contributing research](CONTRIBUTING.md)
 
 ## Research
 
@@ -131,9 +138,9 @@ Label | Sublabel | Preambles | Description
 99
 A0
 [A1](research/A1.md)
-[A2](research/A2.md)
+A2
 [A3](research/A3.md)
-[A4](research/A4.md)
+A4
 A6
 A9
 AA
@@ -143,8 +150,8 @@ AA
 [B3](research/B3.md)
 [B4](research/B4.md)
 [B5](research/B5.md)
-[B6](research/B6.md) | | [/](research/B6/forward-slash.md)
-[B9](research/B9.md) | | [/](research/B9/forward-slash.md)
+[B6](research/B6/forward-slash.md) | | [/](research/B6/forward-slash.md)
+[B9](research/B9/forward-slash.md) | | [/](research/B9/forward-slash.md)
 [BA](research/BA.md)
 BB
 C1
@@ -179,9 +186,13 @@ X1
 
 ## Documentation
 
-We will compile and create actual documentation as we confirm our research results.
+Research notes contain observations and hypotheses; they are not all confirmed protocol specifications. The [inventory](docs/decoder-inventory.md) links every research file and the decoder implementations at the reviewed revision.
 
-PENDING...
+Run `python3 scripts/audit_repository.py` to check local Markdown file links. To refresh the inventory from a decoder checkout, run:
+
+```sh
+python3 scripts/audit_repository.py --decoder /path/to/acars-decoder-typescript
+```
 
 ## Contributors
 
