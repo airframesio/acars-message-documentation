@@ -1,2 +1,6 @@
 # Local review reference
 /docs/enhancement-roadmap.md
+
+# Python validation tooling
+__pycache__/
+.venv/

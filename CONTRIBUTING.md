@@ -8,6 +8,8 @@ Separate observations from hypotheses. State unknown fields explicitly. Include 
 
 When comparing against the TypeScript decoder, record its commit, selected plugin, output fields and remaining text. Link the relevant source and tests at that revision. Describe a proposed decoder change separately from current behavior; use the public dispatcher when verifying plugin selection.
 
+For catalog changes, follow the [format catalog guide](docs/format-catalog.md). Keep stable IDs, cite evidence for each assessment, and record unresolved interpretations separately from decoder output.
+
 Before submitting, run:
 
 ```sh

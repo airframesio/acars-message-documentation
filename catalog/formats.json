@@ -1,0 +1,866 @@
+{
+  "$schema": "./schema.json",
+  "schema_version": 1,
+  "decoder": {
+    "repository": "https://github.com/airframesio/acars-decoder-typescript",
+    "revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111"
+  },
+  "evidence": [
+    {
+      "id": "evidence-research-20-pos-md",
+      "kind": "research",
+      "path": "research/20/POS.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-20-pos-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_20_POS.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-12-n-space-md",
+      "kind": "research",
+      "path": "research/12/N-space.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-12-n-space-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_12_N_Space.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-16-n-space-md",
+      "kind": "research",
+      "path": "research/16/N-space.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-16-n-space-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_16_N_Space.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-30-forward-slash-ea-md",
+      "kind": "research",
+      "path": "research/30/forward-slash-EA.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-30-slash-ea-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_30_Slash_EA.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-2l-dat-jetstar-md",
+      "kind": "research",
+      "path": "research/2L/DAT-Jetstar.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-research-colon-semicolon-md",
+      "kind": "research",
+      "path": "research/colon-semicolon.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-coloncomma-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_ColonComma.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-14-md",
+      "kind": "research",
+      "path": "research/14.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-research-23-md",
+      "kind": "research",
+      "path": "research/23.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-label-11through14-oooi-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/Label_11Through14_OOOI.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-research-h1-fpn-md",
+      "kind": "research",
+      "path": "research/H1/FPN.md",
+      "note": "Existing observations; interpretations remain subject to review."
+    },
+    {
+      "id": "evidence-lib-plugins-arinc-702-ts",
+      "kind": "decoder-source",
+      "path": "lib/plugins/ARINC_702.ts",
+      "note": "Inspected implementation and qualifiers at the pinned revision."
+    },
+    {
+      "id": "evidence-label-h1-fpn-test",
+      "kind": "decoder-test",
+      "path": "lib/plugins/Label_H1_FPN.test.ts",
+      "note": "Decodes Empty Message uses FPNEEE6; supports provenance of the checksum-only smoke check, not complex route coverage."
+    }
+  ],
+  "formats": [
+    {
+      "id": "pos-20-eleven-fields",
+      "title": "20 POS, eleven comma-separated fields",
+      "labels": [
+        "20"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "POS"
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/20/POS.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_20_POS.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "partial",
+      "assessment": "Coordinates only are extracted. Decoder reports full, but catalog assessment is partial because other fields are discarded.",
+      "fixture_ids": [
+        "pos-20-eleven-fields-sample-1"
+      ],
+      "unknown_fields": [
+        "Fields 2–11 are not extracted by this implementation; several interpretations in research remain tentative."
+      ],
+      "evidence_refs": [
+        "evidence-research-20-pos-md",
+        "evidence-lib-plugins-label-20-pos-ts"
+      ]
+    },
+    {
+      "id": "pos-20-five-fields",
+      "title": "20 POS, five comma-separated fields",
+      "labels": [
+        "20"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "POS"
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/20/POS.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_20_POS.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "partial",
+      "assessment": "Coordinates only are extracted despite the full decoding level.",
+      "fixture_ids": [
+        "pos-20-five-fields-sample-1"
+      ],
+      "unknown_fields": [
+        "Fields 2–5 are not extracted by this implementation."
+      ],
+      "evidence_refs": [
+        "evidence-research-20-pos-md",
+        "evidence-lib-plugins-label-20-pos-ts"
+      ]
+    },
+    {
+      "id": "position-12-n-space",
+      "title": "12 N-space, seven comma-separated fields",
+      "labels": [
+        "12"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "N ",
+        "S "
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [
+          "WestJet"
+        ],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/12/N-space.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_12_N_Space.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "partial",
+      "assessment": "Position and altitude are extracted; unknown values remain. S-space is a source qualifier, not an observation in the cited research.",
+      "fixture_ids": [
+        "position-12-n-space-sample-1"
+      ],
+      "unknown_fields": [
+        "Fields 4, 5 and 7 are retained as unknown text.",
+        "Registration is matched by the regex but not emitted."
+      ],
+      "evidence_refs": [
+        "evidence-research-12-n-space-md",
+        "evidence-lib-plugins-label-12-n-space-ts"
+      ]
+    },
+    {
+      "id": "position-16-n-space-csv",
+      "title": "16 N-space, five comma-separated fields",
+      "labels": [
+        "16"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "N ",
+        "S "
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [
+          "Alaska Airlines"
+        ],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/16/N-space.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_16_N_Space.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "partial",
+      "assessment": "Position and altitude are extracted. The trailing two values remain unexplained.",
+      "fixture_ids": [
+        "position-16-n-space-csv-sample-1"
+      ],
+      "unknown_fields": [
+        "Fields 4 and 5 remain unknown."
+      ],
+      "evidence_refs": [
+        "evidence-research-16-n-space-md",
+        "evidence-lib-plugins-label-16-n-space-ts"
+      ]
+    },
+    {
+      "id": "position-16-n-space-slash",
+      "title": "16 N-space, slash-separated coordinates",
+      "labels": [
+        "16"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "N ",
+        "S "
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [
+          "AeroMexico"
+        ],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/16/N-space.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_16_N_Space.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "implemented",
+      "assessment": "Source and dispatcher interpret both coordinate fields in this bounded layout. This assessment does not cover arbitrary N-space payloads.",
+      "fixture_ids": [
+        "position-16-n-space-slash-sample-1"
+      ],
+      "unknown_fields": [],
+      "evidence_refs": [
+        "evidence-research-16-n-space-md",
+        "evidence-lib-plugins-label-16-n-space-ts"
+      ]
+    },
+    {
+      "id": "eta-30-slash-ea",
+      "title": "30 /EA arrival estimate",
+      "labels": [
+        "30"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "/EA"
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [
+          "Alaska Airlines"
+        ],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/30/forward-slash-EA.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_30_Slash_EA.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "hypothesized",
+      "implementation_state": "partial",
+      "assessment": "ETA and destination are extracted; /SK is preserved as unknown.",
+      "fixture_ids": [
+        "eta-30-slash-ea-sample-1"
+      ],
+      "unknown_fields": [
+        "Meaning of /SK24 and /SK23."
+      ],
+      "evidence_refs": [
+        "evidence-research-30-forward-slash-ea-md",
+        "evidence-lib-plugins-label-30-slash-ea-ts"
+      ]
+    },
+    {
+      "id": "jetstar-2l-dat",
+      "title": "2L Jetstar DAT report",
+      "labels": [
+        "2L"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "DAT "
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [
+          "Jetstar"
+        ],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/2L/DAT-Jetstar.md"
+      ],
+      "implementation_paths": [],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "unknown",
+      "assessment": "No dedicated DAT parser found at this revision and the redacted sample is not decoded through dispatch. Support for every original DAT variant has not been established.",
+      "fixture_ids": [
+        "jetstar-2l-dat-sample-1"
+      ],
+      "unknown_fields": [
+        "GWT, ZFW and FOB units/scaling.",
+        "CAP/FO interpretations, LOG, LDR and DRT semantics."
+      ],
+      "evidence_refs": [
+        "evidence-research-2l-dat-jetstar-md"
+      ]
+    },
+    {
+      "id": "frequency-change-short",
+      "title": "Frequency change, six-digit numeric form",
+      "labels": [
+        ":;"
+      ],
+      "sublabels": [],
+      "preambles": [],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/colon-semicolon.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_ColonComma.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "implemented",
+      "assessment": "Source divides the numeric value by 1000; the checked sample yields 130.025 MHz. This bounded form is assessed separately from the long ambiguous form.",
+      "fixture_ids": [
+        "frequency-change-short-sample-1"
+      ],
+      "unknown_fields": [],
+      "evidence_refs": [
+        "evidence-research-colon-semicolon-md",
+        "evidence-lib-plugins-label-coloncomma-ts"
+      ]
+    },
+    {
+      "id": "frequency-change-long",
+      "title": "Frequency change, long numeric form",
+      "labels": [
+        ":;"
+      ],
+      "sublabels": [],
+      "preambles": [],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/colon-semicolon.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_ColonComma.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "unknown",
+      "assessment": "Decoder reports full but applies the short-form scaling to the long value. Meaning is unresolved; successful numeric conversion is not format support.",
+      "fixture_ids": [
+        "frequency-change-long-sample-1"
+      ],
+      "unknown_fields": [
+        "Structure and meaning of the trailing digits; correct unit/scaling."
+      ],
+      "evidence_refs": [
+        "evidence-research-colon-semicolon-md",
+        "evidence-lib-plugins-label-coloncomma-ts"
+      ]
+    },
+    {
+      "id": "oooi-event-01",
+      "title": "OOOI event 01 family",
+      "labels": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "23",
+        "24"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "OUT01",
+        "OFF01",
+        "ONN01",
+        "INN01"
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/14.md",
+        "research/23.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/Label_11Through14_OOOI.ts",
+          "registration": "label"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "partial",
+      "assessment": "Source explicitly registers the six labels and four event prefixes. Two research examples verify dispatch on different labels; this is not exhaustive validation of every combination.",
+      "fixture_ids": [
+        "oooi-event-01-sample-1",
+        "oooi-event-01-sample-2"
+      ],
+      "unknown_fields": [
+        "Event-dependent trailing data.",
+        "Some registered label/event combinations are not represented by these two checks."
+      ],
+      "evidence_refs": [
+        "evidence-research-14-md",
+        "evidence-research-23-md",
+        "evidence-lib-plugins-label-11through14-oooi-ts"
+      ]
+    },
+    {
+      "id": "fms-fpn",
+      "title": "FMS FPN through wildcard ARINC 702",
+      "labels": [
+        "H1"
+      ],
+      "sublabels": [],
+      "preambles": [
+        "FPN"
+      ],
+      "envelope": "ACARS text payload; no additional wrapper in the checked samples",
+      "direction": "unknown",
+      "scope": {
+        "operators": [],
+        "aircraft": [],
+        "notes": "Scope records source observations only; empty lists mean unknown, not unrestricted. Direction is not established by payload decoding."
+      },
+      "research_paths": [
+        "research/H1/FPN.md"
+      ],
+      "implementation_paths": [
+        {
+          "path": "lib/plugins/ARINC_702.ts",
+          "registration": "wildcard"
+        }
+      ],
+      "source_revision": "c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111",
+      "research_confidence": "observed",
+      "implementation_state": "unknown",
+      "assessment": "The plugin registers wildcard *, not H1 exclusively. This checksum-only sample verifies dispatcher reachability; complex FPN support requires its own field-level review.",
+      "fixture_ids": [
+        "fms-fpn-sample-1"
+      ],
+      "unknown_fields": [
+        "Route and constraint variants beyond this checksum-only smoke check."
+      ],
+      "evidence_refs": [
+        "evidence-research-h1-fpn-md",
+        "evidence-lib-plugins-arinc-702-ts",
+        "evidence-label-h1-fpn-test"
+      ]
+    }
+  ],
+  "dispatch_checks": [
+    {
+      "id": "pos-20-eleven-fields-sample-1",
+      "provenance": "Exact first Type 1 payload from research/20/POS.md.",
+      "message": {
+        "label": "20",
+        "sublabel": null,
+        "text": "POSN38160W077075,,211733,360,OTT,212041,,N42,19689,40,544"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-20-pos",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "preamble": "POS",
+          "position": {
+            "latitude": 38.16,
+            "longitude": -77.075
+          }
+        },
+        "remaining": {}
+      }
+    },
+    {
+      "id": "pos-20-five-fields-sample-1",
+      "provenance": "Exact Type 2 payload from research/20/POS.md.",
+      "message": {
+        "label": "20",
+        "sublabel": null,
+        "text": "POSN32249E045047,,082806,380,DEBNI"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-20-pos",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "preamble": "POS",
+          "position": {
+            "latitude": 32.249,
+            "longitude": 45.047
+          }
+        },
+        "remaining": {}
+      }
+    },
+    {
+      "id": "position-12-n-space-sample-1",
+      "provenance": "Exact WestJet WS1696 payload from research/12/N-space.md.",
+      "message": {
+        "label": "12",
+        "sublabel": null,
+        "text": "N 42.150,W121.187,39000,161859, 109,.C-GWSO,1742"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-12-n-space",
+          "decodeLevel": "partial"
+        },
+        "raw": {
+          "position": {
+            "latitude": 42.15,
+            "longitude": -121.187
+          },
+          "altitude": 39000
+        },
+        "remaining": {
+          "text": "161859,109,1742"
+        }
+      }
+    },
+    {
+      "id": "position-16-n-space-csv-sample-1",
+      "provenance": "Exact Alaska AS0015 payload from research/16/N-space.md.",
+      "message": {
+        "label": "16",
+        "sublabel": null,
+        "text": "N 44.203,W 86.546,31965,6, 290"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-16-n-space",
+          "decodeLevel": "partial"
+        },
+        "raw": {
+          "position": {
+            "latitude": 44.203,
+            "longitude": -86.546
+          },
+          "altitude": 31965
+        },
+        "remaining": {
+          "text": "6,290"
+        }
+      }
+    },
+    {
+      "id": "position-16-n-space-slash-sample-1",
+      "provenance": "Exact AeroMexico AM0687 payload from research/16/N-space.md.",
+      "message": {
+        "label": "16",
+        "sublabel": null,
+        "text": "N 28.177/W 96.055"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-16-n-space",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "position": {
+            "latitude": 28.177,
+            "longitude": -96.055
+          }
+        },
+        "remaining": {}
+      }
+    },
+    {
+      "id": "eta-30-slash-ea-sample-1",
+      "provenance": "Exact Alaska AS0980 payload from research/30/forward-slash-EA.md.",
+      "message": {
+        "label": "30",
+        "sublabel": null,
+        "text": "/EA1830/DSKSFO/SK24"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-30-slash-ea",
+          "decodeLevel": "partial"
+        },
+        "raw": {
+          "eta_time": 66600,
+          "arrival_icao": "KSFO"
+        },
+        "remaining": {
+          "text": "/SK24"
+        }
+      }
+    },
+    {
+      "id": "jetstar-2l-dat-sample-1",
+      "provenance": "First JST952 example from research/2L/DAT-Jetstar.md; CAP and FO numeric identifiers replaced with REDACTED. LF line endings; not an exact original sample.",
+      "message": {
+        "label": "2L",
+        "sublabel": null,
+        "text": "DAT 16MAR25\nUTC 0041\nREG VHVGZ\nFLT JST952\nGWT 0\nZFW 602\nFOB   120\nCAP REDACTED\nFO  REDACTED\nLOG 479189\nLDR 0\nDRT 0023"
+      },
+      "observed": {
+        "decoded": false,
+        "decoder": {
+          "name": "none",
+          "decodeLevel": "none"
+        },
+        "raw": {},
+        "remaining": {
+          "text": "DAT 16MAR25\nUTC 0041\nREG VHVGZ\nFLT JST952\nGWT 0\nZFW 602\nFOB   120\nCAP REDACTED\nFO  REDACTED\nLOG 479189\nLDR 0\nDRT 0023"
+        }
+      }
+    },
+    {
+      "id": "frequency-change-short-sample-1",
+      "provenance": "Exact short numeric example including leading space from research/colon-semicolon.md.",
+      "message": {
+        "label": ":;",
+        "sublabel": null,
+        "text": " 130025"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-colon-comma",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "frequency": 130.025
+        },
+        "remaining": {}
+      }
+    },
+    {
+      "id": "frequency-change-long-sample-1",
+      "provenance": "Exact long numeric example including leading space from research/colon-semicolon.md.",
+      "message": {
+        "label": ":;",
+        "sublabel": null,
+        "text": " 1317251200"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-colon-comma",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "frequency": 1317251.2
+        },
+        "remaining": {}
+      }
+    },
+    {
+      "id": "oooi-event-01-sample-1",
+      "provenance": "research/14.md INN01 example; displayed literal \\r interpreted as CRLF for this check.",
+      "message": {
+        "label": "14",
+        "sublabel": null,
+        "text": "INN01CSN474    /03032321KLAXZGGG\r\n2314 144,------,------,------,N061.175,E-149.99,------,"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-11-14-oooi",
+          "decodeLevel": "partial"
+        },
+        "raw": {
+          "flight_number": "CSN474",
+          "departure_day": 3,
+          "day": 3,
+          "message_timestamp": 84060,
+          "departure_icao": "KLAX",
+          "arrival_icao": "ZGGG",
+          "in_time": 83640
+        },
+        "remaining": {
+          "text": "144,------,------,------,N061.175,E-149.99,------,"
+        }
+      }
+    },
+    {
+      "id": "oooi-event-01-sample-2",
+      "provenance": "Exact ONN01 example from research/23.md.",
+      "message": {
+        "label": "23",
+        "sublabel": null,
+        "text": "ONN01LO9201/08080743EPWAEPBY07430116"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "label-11-14-oooi",
+          "decodeLevel": "partial"
+        },
+        "raw": {
+          "flight_number": "LO9201",
+          "departure_day": 8,
+          "day": 8,
+          "message_timestamp": 27780,
+          "departure_icao": "EPWA",
+          "arrival_icao": "EPBY",
+          "on_time": 27781
+        },
+        "remaining": {
+          "text": "16"
+        }
+      }
+    },
+    {
+      "id": "fms-fpn-sample-1",
+      "provenance": "Decoder unit-test sample from lib/plugins/Label_H1_FPN.test.ts, test named Decodes Empty Message; not a captured research example.",
+      "message": {
+        "label": "H1",
+        "sublabel": null,
+        "text": "FPNEEE6"
+      },
+      "observed": {
+        "decoded": true,
+        "decoder": {
+          "name": "arinc-702",
+          "decodeLevel": "full"
+        },
+        "raw": {
+          "checksum_algorithm": "IBM-SDLC reversed",
+          "checksum": 61158
+        },
+        "remaining": {
+          "text": ""
+        }
+      }
+    }
+  ]
+}

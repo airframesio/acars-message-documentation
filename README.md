@@ -12,6 +12,8 @@ The purpose of this repository is to document the discoveries and notes related 
 
 ## Repository guide
 
+- [Format catalog and confidence model](docs/format-catalog.md)
+
 - [Complete research and decoder inventory](docs/decoder-inventory.md)
 - [Contributing research](CONTRIBUTING.md)
 

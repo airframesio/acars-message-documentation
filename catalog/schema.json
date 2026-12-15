@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACARS format catalog v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "decoder": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "const": "https://github.com/airframesio/acars-decoder-typescript"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "required": [
+        "repository",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/format"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dispatch_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dispatchCheck"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "$schema",
+    "schema_version",
+    "decoder",
+    "evidence",
+    "formats",
+    "dispatch_checks"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "format": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^.{2}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sublabels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "preambles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "envelope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "uplink",
+            "downlink",
+            "bidirectional",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "operators": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "aircraft": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "operators",
+            "aircraft",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "research_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^research/"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "implementation_paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^lib/[^\\s]+\\.ts$"
+              },
+              "registration": {
+                "enum": [
+                  "label",
+                  "wildcard"
+                ]
+              }
+            },
+            "required": [
+              "path",
+              "registration"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "research_confidence": {
+          "enum": [
+            "observed",
+            "hypothesized",
+            "corroborated"
+          ]
+        },
+        "implementation_state": {
+          "enum": [
+            "unknown",
+            "unsupported",
+            "partial",
+            "implemented"
+          ]
+        },
+        "assessment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixture_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unknown_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "labels",
+        "sublabels",
+        "preambles",
+        "envelope",
+        "direction",
+        "scope",
+        "research_paths",
+        "implementation_paths",
+        "source_revision",
+        "research_confidence",
+        "implementation_state",
+        "assessment",
+        "fixture_ids",
+        "unknown_fields",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "kind": {
+          "enum": [
+            "research",
+            "decoder-source",
+            "decoder-test"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "path",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "dispatchCheck": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^.{2}$"
+            },
+            "sublabel": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "label",
+            "sublabel",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "observed": {
+          "type": "object",
+          "properties": {
+            "decoded": {
+              "type": "boolean"
+            },
+            "decoder": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "decodeLevel": {
+                  "enum": [
+                    "none",
+                    "partial",
+                    "full"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "decodeLevel"
+              ],
+              "additionalProperties": false
+            },
+            "raw": {
+              "type": "object"
+            },
+            "remaining": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "decoded",
+            "decoder",
+            "raw",
+            "remaining"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "provenance",
+        "message",
+        "observed"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
