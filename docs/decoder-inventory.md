@@ -1,6 +1,6 @@
 # Research and decoder inventory
 
-Decoder snapshot: `c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111` (clean working tree).
+Decoder snapshot: `c2e7eca2e78c89e39ac2d742bfa3d029ff3c4111` (committed source snapshot).
 
 Generated with `python3 scripts/audit_repository.py --decoder /path/to/acars-decoder-typescript`.
 

@@ -14,3 +14,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check local Markdown file links
         run: python3 scripts/audit_repository.py
+      - name: Test link parsing and committed snapshot generation
+        run: python3 -m unittest discover -s scripts -p 'test_audit_repository.py'
