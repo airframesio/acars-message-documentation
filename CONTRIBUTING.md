@@ -14,6 +14,7 @@ Before submitting, run:
 
 ```sh
 python3 scripts/audit_repository.py
+python3 -m unittest discover -s scripts -p 'test_audit_repository.py'
 ```
 
 To refresh the source inventory from a local decoder checkout:
@@ -22,4 +23,6 @@ To refresh the source inventory from a local decoder checkout:
 python3 scripts/audit_repository.py --decoder /path/to/acars-decoder-typescript
 ```
 
-Review the generated diff. The inventory checks literal registered labels; it does not execute payloads or measure decoding coverage. The link check verifies local Markdown file targets only. Include the purpose, evidence, open questions and validation in your pull request. Please preserve existing contributor attribution and identify the source of copied examples.
+The generator reads the dispatcher, plugins and test-file list from the decoder checkout's committed `HEAD`; staged, unstaged and untracked decoder changes are excluded. Commit decoder changes before generating an inventory that documents them.
+
+Review the generated diff. The inventory checks literal registered labels; it does not execute payloads or measure decoding coverage. The link check verifies local Markdown file targets in inline links (including optional titles) and resolved full, collapsed and shortcut reference links. Fenced code and inline code examples are excluded; heading anchors, remote URLs and Markdown syntax are not validated. Include the purpose, evidence, open questions and validation in your pull request. Please preserve existing contributor attribution and identify the source of copied examples.
