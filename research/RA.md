@@ -146,8 +146,9 @@ Value | Meaning
 ----- | -------
 `QU` | Message priority code, as in Variations 1 and 2
 `CANXMCZ` | Sender address: `CAN` is Guangzhou and `CZ` is China Southern
-`~1DIS12` | Unknown
-`250815` | Probably the time sent, the 25th at 08:15 UTC
+`~1` | Ends the address, as in Variation 1
+`DIS12` | Unknown. Some [3D](3D.md) messages have `DIS01` in the same place.
+`250815` | Day and time sent, the 25th at 08:15 UTC
 `B-20DM` | Aircraft registration
 `[FT ZGGG]` | Start of the forecast for ZGGG (Guangzhou). `FT` is the weather bulletin code for a TAF.
 `[FT ZGKL]` | Start of the forecast for ZGKL (Guilin)
