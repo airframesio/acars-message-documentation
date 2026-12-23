@@ -14,7 +14,7 @@ The purpose of this repository is to document the discoveries and notes related 
 
 A collaborative effort of analyzing and researching ACARS message algorithms and structures is ongoing. This section serves to link to primary/current initiatives. We welcome Pull Requests for anything ongoing here so that it can eventually be confirmed and moved into the documentation.
 
-A linked label has a research page with examples. Descriptions of most other labels come from the [Airframes label list](https://github.com/airframesio/data/blob/master/json/acars/metadata.json). Airlines reuse many labels for their own formats, so a description may not fit every message.
+A linked label has a research page, though some pages have no examples yet. Most descriptions that are not based on a research page come from the [Airframes label list](https://github.com/airframesio/data/blob/master/json/acars/metadata.json). Airlines reuse many labels for their own formats, so a description may not fit every message.
 
 Label | Sublabel | Preambles | Description
 ----- | -------- | --------- | -----------
@@ -196,7 +196,7 @@ Name | Description
 [Andy / andermatt64](https://github.com/andermatt64) | Multiple label research contributions
 [Thomas / period](https://github.com/period) | Multiple label research contributions
 [Michael Johnson / johnsom](https://github.com/johnsom) | Multiple label research contributions
-[Chris Globe / chrisglobe](https://github.com/chrisglobe) | Multiple label research contributions
+[Chris Globe / RadarController](https://github.com/RadarController) | Multiple label research contributions
 [rpatel3001](https://github.com/rpatel3001) | Multiple label research contributions
 [SoTi-AF](https://github.com/SoTi-AF) | Multiple label research contributions
 [makrsmark](https://github.com/makrsmark) | H1 flight plan research
