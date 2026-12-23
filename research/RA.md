@@ -122,6 +122,14 @@ LOCATION N3654.6
  W11806.6
 ```
 
+#### Variation 5
+
+Airport forecasts (TAF) sent to China Southern B-20DM, from [issue #35](https://github.com/airframesio/acars-message-documentation/issues/35). The original line breaks were lost when the message was copied.
+
+```
+QUCANXMCZ~1DIS12250815 B-20DM [FT ZGGG] TAF ZGGG 250308Z 2506/2606 16003MPS 8000 SCT030 TX34/2507Z TN27/2522Z TEMPO 2506/2510 TSRA SCT030CB BKN033= [FT ZGKL] TAF AMD ZGKL 250329Z 2506/2606 18003MPS 6000 SCT030 BKN050 TX36/2507Z TN25/2522Z TEMPO 2506/2512 FEW030CB SCT030 BKN046=
+```
+
 ## Acronyms / Codes
 
 ...
@@ -131,3 +139,31 @@ LOCATION N3654.6
 Some initial thoughts are that Variations 1 and 2 are detectable via preambles and can then potentially be decoded. However, note that it appears that some messages seem to continue into the next message (and there was no indication that an ACARS Message Number (msgno) was present). This means that significant effort to combine based on tail+flight needs to occur in realtime, which is unlikely to happen.
 
 This label might be too freeform to parse effectively.
+
+### Variation 5
+
+Value | Meaning
+----- | -------
+`QU` | Message priority code, as in Variations 1 and 2
+`CANXMCZ` | Sender address: `CAN` is Guangzhou and `CZ` is China Southern
+`~1` | Ends the address, as in Variation 1
+`DIS12` | Unknown. Some [3D](3D.md) messages have `DIS01` in the same place.
+`250815` | Day and time sent, the 25th at 08:15 UTC
+`B-20DM` | Aircraft registration
+`[FT ZGGG]` | Start of the forecast for ZGGG (Guangzhou). `FT` is the weather bulletin code for a TAF.
+`[FT ZGKL]` | Start of the forecast for ZGKL (Guilin)
+
+The text after each bracketed header is a standard TAF ending in `=`, so it can be split out and passed to a TAF parser. The first one reads:
+
+Value | Meaning
+----- | -------
+`TAF ZGGG 250308Z` | Forecast for Guangzhou, issued on the 25th at 03:08 UTC
+`2506/2606` | Valid from the 25th at 06:00 to the 26th at 06:00 UTC
+`16003MPS` | Wind from 160 degrees at 3 m/s
+`8000` | Visibility 8,000 m
+`SCT030` | Scattered cloud at 3,000 ft
+`TX34/2507Z` | High of 34 C on the 25th at 07:00 UTC
+`TN27/2522Z` | Low of 27 C on the 25th at 22:00 UTC
+`TEMPO 2506/2510 TSRA SCT030CB BKN033` | At times between 06:00 and 10:00 UTC on the 25th: thunderstorms with rain, scattered cumulonimbus at 3,000 ft, broken cloud at 3,300 ft
+
+`TAF AMD` in the second forecast means it is an amended TAF.
