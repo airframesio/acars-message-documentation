@@ -14,7 +14,7 @@ The purpose of this repository is to document the discoveries and notes related 
 
 A collaborative effort of analyzing and researching ACARS message algorithms and structures is ongoing. This section serves to link to primary/current initiatives. We welcome Pull Requests for anything ongoing here so that it can eventually be confirmed and moved into the documentation.
 
-A linked label has a research page, though some pages have no examples yet. Most descriptions that are not based on a research page come from the [Airframes label list](https://github.com/airframesio/data/blob/master/json/acars/metadata.json). Airlines reuse many labels for their own formats, so a description may not fit every message.
+Most linked labels have a research page, though some pages have no examples yet. Most descriptions that are not based on a research page come from the [Airframes label list](https://github.com/airframesio/data/blob/master/json/acars/metadata.json). Airlines reuse many labels for their own formats, so a description may not fit every message.
 
 Label | Sublabel | Preambles | Description
 ----- | -------- | --------- | -----------
